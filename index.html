@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Papeterie-Librairie</title>
+<script src="./vendor/react.js"></script>
+<script src="./vendor/react-dom.js"></script>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&amp;family=Inter:wght@400;500;600&amp;display=swap">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;font-family:'Inter',system-ui,sans-serif;color:#0F1B3D;background:#F6F7FB}
+a{color:#2F4BFF}a:hover{color:#0F1B3D}
+.nav-link{color:#0F1B3D;text-decoration:none;font-weight:500;transition:color .25s ease}
+.nav-link:hover{color:#2F4BFF}
+.btn{transition:transform .25s ease, box-shadow .25s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(15,27,61,.22)}
+.card{transition:transform .35s ease, box-shadow .35s ease}
+.card:hover{transform:translateY(-6px);box-shadow:0 18px 36px rgba(15,27,61,.12)}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@keyframes sway{0%,100%{transform:rotate(0deg)}50%{transform:rotate(4deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media (prefers-reduced-motion: reduce){
+html{scroll-behavior:auto}
+*{animation:none!important;transition:none!important}
+}
+</style>
+</helmet>
+
+<div style="background:#F6F7FB;color:#0F1B3D;font-family:'Inter',system-ui,sans-serif">
+
+<!-- En-tête -->
+<div>
+<div style="max-width:1120px;margin:0 auto;padding:20px 24px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+<div style="font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;font-weight:800;font-size:22px;letter-spacing:-0.01em">Papeterie · Librairie</div>
+<nav style="display:flex;flex-wrap:wrap;gap:8px 28px;font-size:15px">
+<a class="nav-link" href="#rayons">Nos rayons</a>
+<a class="nav-link" href="#boutique">La boutique</a>
+<a class="nav-link" href="#contact">Nous trouver</a>
+</nav>
+</div>
+</div>
+
+<!-- Accueil -->
+<div style="max-width:1120px;margin:0 auto;padding:40px 24px 64px;box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:48px">
+<div style="flex:1 1 420px;min-width:0;display:flex;flex-direction:column;gap:24px;animation:rise .8s ease both">
+<div style="display:inline-flex;align-self:flex-start;align-items:center;min-height:36px;padding:0 16px;background:#FFFFFF;border:1px solid #DCE1EE;border-radius:999px;font-size:14px;font-weight:600;color:#0F1B3D">Ouvert de 7h à 19h30</div>
+<h1 style="margin:0;font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;font-weight:800;font-size:clamp(36px,6vw,64px);line-height:1.04;letter-spacing:-0.025em;text-wrap:balance">Tout ce qu'il faut pour <span style="background:linear-gradient(transparent 58%, {{accent}} 58%)">lire, écrire</span> et apprendre.</h1>
+<p style="margin:0;font-size:18px;line-height:1.6;color:#4A5578;max-width:520px">Votre papeterie-librairie au carrefour de la Cimenterie. Un livre à chercher, une fourniture à trouver ou un conseil à demander : passez nous voir ou appelez-nous.</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding-top:8px">
+<a class="btn" href="tel:074134992" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:#0F1B3D;color:#FFFFFF;border-radius:10px;text-decoration:none;font-weight:600;font-size:17px">Appelez-nous : 074134992</a>
+<a href="#rayons" style="color:#0F1B3D;font-weight:600;min-height:44px;display:inline-flex;align-items:center">Voir nos rayons</a>
+</div>
+</div>
+
+<div aria-hidden="true" style="flex:1 1 320px;min-width:0;display:flex;justify-content:center">
+<div style="width:100%;max-width:480px;animation:drift 7s ease-in-out infinite">
+<svg viewBox="0 0 480 420" style="display:block;width:100%;height:auto" xmlns="http://www.w3.org/2000/svg">
+<path d="M64 214C44 112 148 28 262 44C382 60 456 142 430 252C410 344 322 400 218 384C116 368 82 302 64 214Z" fill="#E3E8FB"></path>
+<circle cx="404" cy="82" r="22" fill="{{accent}}"></circle>
+<circle cx="70" cy="330" r="12" fill="#2F4BFF" opacity="0.85"></circle>
+<rect x="84" y="306" width="318" height="12" rx="6" fill="#0F1B3D"></rect>
+<rect x="108" y="168" width="36" height="138" rx="4" fill="#0F1B3D"></rect>
+<rect x="116" y="190" width="20" height="6" rx="3" fill="#C9D2F5"></rect>
+<rect x="148" y="204" width="30" height="102" rx="4" fill="{{accent}}"></rect>
+<rect x="154" y="222" width="18" height="6" rx="3" fill="#0F1B3D"></rect>
+<rect x="182" y="146" width="40" height="160" rx="4" fill="#2F4BFF"></rect>
+<rect x="190" y="170" width="24" height="6" rx="3" fill="#FFFFFF"></rect>
+<rect x="190" y="182" width="24" height="6" rx="3" fill="#FFFFFF" opacity="0.6"></rect>
+<rect x="226" y="188" width="32" height="118" rx="4" fill="#FFFFFF" stroke="#0F1B3D" stroke-width="3"></rect>
+<rect x="262" y="176" width="34" height="130" rx="4" fill="#0F1B3D" transform="rotate(-12 279 306)"></rect>
+<rect x="272" y="206" width="16" height="6" rx="3" fill="{{accent}}" transform="rotate(-12 279 306)"></rect>
+<rect x="318" y="198" width="34" height="108" rx="4" fill="#C9D2F5"></rect>
+<rect x="356" y="164" width="30" height="142" rx="4" fill="{{accent}}"></rect>
+<g transform="rotate(-24 330 120)">
+<rect x="318" y="48" width="22" height="116" rx="3" fill="#0F1B3D"></rect>
+<rect x="318" y="48" width="22" height="18" rx="3" fill="#2F4BFF"></rect>
+<path d="M318 164 L340 164 L329 188 Z" fill="#E3E8FB" stroke="#0F1B3D" stroke-width="3" stroke-linejoin="round"></path>
+</g>
+</svg>
+</div>
+</div>
+</div>
+
+<!-- Vague vers les rayons -->
+<div style="background:#F6F7FB;line-height:0">
+<svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="display:block;width:100%;height:70px"><path d="M0 50C200 100 420 0 720 40C1020 80 1240 100 1440 40L1440 90L0 90Z" fill="#FFFFFF"></path></svg>
+</div>
+
+<!-- Rayons -->
+<div id="rayons" style="background:#FFFFFF">
+<div style="max-width:1120px;margin:0 auto;padding:24px 24px 64px;box-sizing:border-box;display:flex;flex-direction:column;gap:40px">
+<div style="display:flex;flex-direction:column;gap:12px;max-width:620px">
+<h2 style="margin:0;font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;font-weight:800;font-size:clamp(28px,4vw,40px);letter-spacing:-0.02em;text-wrap:balance">Nos rayons</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4A5578">Trois univers réunis au même endroit, pour les lecteurs, les écoliers et les bureaux.</p>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px">
+
+<div class="card" style="flex:1 1 300px;min-width:0;background:#F6F7FB;border:1px solid #DCE1EE;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<svg aria-hidden="true" viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="#0F1B3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10c6-3 13-3 18 2v26c-5-5-12-5-18-2z"></path><path d="M42 10c-6-3-13-3-18 2v26c5-5 12-5 18-2z"></path></svg>
+<h3 style="margin:0;font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;font-weight:800;font-size:24px">Librairie</h3>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:#4A5578;font-size:16px;line-height:1.5">
+<li>Romans et littérature</li>
+<li>Bandes dessinées et mangas</li>
+<li>Livres jeunesse</li>
+<li>Documentaires et manuels</li>
+</ul>
+</div>
+
+<div class="card" style="flex:1 1 300px;min-width:0;background:{{accent}};border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<svg aria-hidden="true" viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="#0F1B3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 40l2-9L32 9l7 7L17 38z"></path><path d="M28 13l7 7"></path></svg>
+<h3 style="margin:0;font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;font-weight:800;font-size:24px">Papeterie</h3>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:#0F1B3D;font-size:16px;line-height:1.5">
+<li>Cahiers et carnets</li>
+<li>Stylos, crayons et feutres</li>
+<li>Classeurs et chemises</li>
+<li>Papier et enveloppes</li>
+</ul>
+</div>
+
+<div class="card" style="flex:1 1 300px;min-width:0;background:#F6F7FB;border:1px solid #DCE1EE;border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:20px">
+<svg aria-hidden="true" viewBox="0 0 48 48" width="52" height="52" fill="none" stroke="#0F1B3D" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="16" width="28" height="26" rx="6"></rect><path d="M18 16v-4a6 6 0 0 1 12 0v4"></path><path d="M10 28h28"></path></svg>
+<h3 style="margin:0;font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;font-weight:800;font-size:24px">Scolaire et bureau</h3>
+<ul style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;color:#4A5578;font-size:16px;line-height:1.5">
+<li>Fournitures de rentrée</li>
+<li>Sacs et trousses</li>
+<li>Matériel de dessin</li>
+<li>Fournitures de bureau</li>
+</ul>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- Vague vers la boutique -->
+<div style="background:#FFFFFF;line-height:0">
+<svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="display:block;width:100%;height:70px"><path d="M0 40C260 100 520 10 800 50C1080 90 1260 20 1440 60L1440 90L0 90Z" fill="#F6F7FB"></path></svg>
+</div>
+
+<!-- La boutique -->
+<div id="boutique" style="max-width:1120px;margin:0 auto;padding:40px 24px 72px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:48px">
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;font-weight:800;font-size:clamp(28px,4vw,40px);letter-spacing:-0.02em;text-wrap:balance">Une boutique où l'on prend le temps</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#4A5578;max-width:520px">Chez nous, on vient chercher un cahier pour la rentrée, un roman pour le week-end ou un cadeau de dernière minute. Notre équipe vous écoute et vous conseille.</p>
+</div>
+<div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:28px">
+<div style="display:flex;flex-direction:column;gap:6px;padding-bottom:28px;border-bottom:1px solid #DCE1EE">
+<h3 style="margin:0;font-size:18px;font-weight:600">Un livre introuvable ?</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#4A5578">Donnez-nous le titre ou l'auteur. Nous cherchons pour vous.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px;padding-bottom:28px;border-bottom:1px solid #DCE1EE">
+<h3 style="margin:0;font-size:18px;font-weight:600">La liste de la rentrée</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#4A5578">Parents et enseignants : apportez la liste, nous préparons les fournitures.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<h3 style="margin:0;font-size:18px;font-weight:600">Tout au même endroit</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#4A5578">Livres, papeterie et matériel de bureau, sans courir d'une boutique à l'autre.</p>
+</div>
+</div>
+</div>
+
+<!-- Vague vers le contact -->
+<div style="background:#F6F7FB;line-height:0">
+<svg viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" style="display:block;width:100%;height:70px"><path d="M0 60C240 0 500 100 760 50C1020 0 1240 90 1440 30L1440 90L0 90Z" fill="#0F1B3D"></path></svg>
+</div>
+
+<!-- Contact -->
+<div id="contact" style="background:#0F1B3D;color:#FFFFFF">
+<div style="max-width:1120px;margin:0 auto;padding:24px 24px 72px;box-sizing:border-box;display:flex;flex-wrap:wrap;gap:48px;align-items:center">
+<div style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:16px">
+<h2 style="margin:0;font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;font-weight:800;font-size:clamp(28px,4vw,40px);letter-spacing:-0.02em;text-wrap:balance">Passez nous voir ou appelez-nous</h2>
+<p style="margin:0;font-size:17px;line-height:1.6;color:#C9D2F5;max-width:480px">Une question sur un livre, un prix ou une fourniture ? Nous répondons au téléphone.</p>
+<div style="font-family:'Bricolage Grotesque','Inter',system-ui,sans-serif;font-weight:800;font-size:clamp(36px,7vw,56px);letter-spacing:0.01em;color:{{accent}};font-variant-numeric:tabular-nums">074134992</div>
+<div>
+<a class="btn" href="tel:074134992" style="display:inline-flex;align-items:center;min-height:52px;padding:0 28px;background:{{accent}};color:#0F1B3D;border-radius:10px;text-decoration:none;font-weight:600;font-size:17px">Appeler maintenant</a>
+</div>
+</div>
+<div style="flex:1 1 300px;min-width:0;display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:column;gap:6px;padding-bottom:24px;border-bottom:1px solid #2B3A66">
+<div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#C9D2F5">Adresse</div>
+<div style="font-size:20px">Carrefour de la Cimenterie</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:6px">
+<div style="font-size:13px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#C9D2F5">Horaires</div>
+<div style="font-size:20px">Ouvert de 7h à 19h30</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- Pied de page -->
+<div style="background:#0F1B3D;border-top:1px solid #2B3A66;color:#C9D2F5">
+<div style="max-width:1120px;margin:0 auto;padding:24px;box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px">
+<div>Papeterie · Librairie</div>
+<div>© 2026 Tous droits réservés</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FFD84D","options":["#FFD84D","#7FE0C3","#FF9E80"]},"$preview":{"width":1280,"height":2000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#FFD84D' };
+  }
+}
+</script>
+</body>
+</html>
